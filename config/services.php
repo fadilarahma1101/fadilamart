@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'azure_blob' => [
+        'driver' => env('PHOTO_STORAGE_DRIVER', 'local'),
+        'account' => env('AZURE_STORAGE_ACCOUNT'),
+        'key' => env('AZURE_STORAGE_KEY'),
+        'container' => env('AZURE_STORAGE_CONTAINER', 'product-photos'),
+        'sas_token' => env('AZURE_STORAGE_SAS_TOKEN'),
+        'public_url' => env('AZURE_STORAGE_PUBLIC_URL'),
+    ],
+
 ];

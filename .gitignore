@@ -12,10 +12,13 @@
 /.vscode
 /.zed
 /auth.json
+/database/*.sqlite
 /node_modules
 /public/build
 /public/hot
 /public/storage
+/storage/app/public/products/*
+!/storage/app/public/products/.gitkeep
 /storage/*.key
 /storage/pail
 /vendor

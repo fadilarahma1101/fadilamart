@@ -1,0 +1,50 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      APP_NAME: "FadilaMart Inventory"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: "base64:Aw7SZ69wOMvAX+NhUubvTgovGRmFzCvZvVUnNozyz+M="
+      APP_URL: "http://localhost:8080"
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: fadilamart
+      DB_USERNAME: fadilamart
+      DB_PASSWORD: fadilamart_secret
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      PHOTO_STORAGE_DRIVER: local
+      RUN_MIGRATIONS: "true"
+      RUN_SEEDER: "true"
+    volumes:
+      - app_storage:/var/www/html/storage/app/public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fadilamart
+      POSTGRES_USER: fadilamart
+      POSTGRES_PASSWORD: fadilamart_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fadilamart -d fadilamart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  app_storage:
