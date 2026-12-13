@@ -1,59 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FadilaMart Inventory
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen stok barang berbasis **Laravel 12** yang dirancang untuk berjalan dalam **Docker container** di **Microsoft Azure** (App Service for Containers, Azure Database for PostgreSQL, Azure Blob Storage, Azure Key Vault, dan Azure Monitor).
 
-## About Laravel
+## Arsitektur Cloud
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```text
+Pengguna (HTTPS)
+   └──> Azure App Service for Containers (app-fadilamart: Nginx + PHP 8.3 FPM + Laravel)
+           ├──> Azure Database for PostgreSQL Flexible Server (psql-fadilamart)
+           ├──> Azure Blob Storage (stfadilamart / container: product-photos)
+           ├──> Azure Key Vault (kv-fadilamart -> App Settings)
+           └──> Azure Monitor & Application Insights
+```
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Seluruh resource dikelompokkan dalam satu Resource Group `rg-fadilamart-prod` dengan tag:
+`project=fadilamart`, `owner=fadila`, `env=prod`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+- **Autentikasi & RBAC** (`Admin` dan `Staf`): Password ter-hash bcrypt, proteksi akun nonaktif, dan pembatasan akses per peran.
+- **50 Barang Awal dalam 5 Kategori**: Seeder otomatis mengisi 5 kategori × 10 barang sesuai PRD.
+- **CRUD Barang & Upload Foto**: Pencarian SKU/nama, filter kategori, filter stok menipis, serta upload foto ke **Azure Blob Storage** (`PHOTO_STORAGE_DRIVER=azure`) atau disk lokal (`PHOTO_STORAGE_DRIVER=local`).
+- **Transaksi Barang Masuk & Keluar Atomik**: Pengecekan stok dengan row lock (`lockForUpdate`); barang keluar ditolak jika melebihi stok.
+- **Data Streaming Real-Time (SSE)**: Dashboard menerima pembaruan stok dan peringatan stok menipis otomatis melalui `/dashboard/stream`.
+- **Laporan Admin**: Ekspor stok ke CSV (`/reports/stock-export`) dan agregasi barang masuk/keluar per kategori dengan pola **MapReduce** (`/reports/category-summary`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Akun Default (Seeder)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Peran | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@fadilamart.test` | `Admin123!` |
+| Staf | `staf@fadilamart.test` | `Staf123!` |
 
-## Laravel Sponsors
+## Menjalankan Secara Lokal (Laragon / PHP)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Salin `.env.example` ke `.env` dan sesuaikan koneksi database (`mysql` atau `pgsql`).
+2. Jalankan perintah berikut:
+   ```bash
+   composer install
+   php artisan key:generate
+   php artisan storage:link
+   php artisan migrate --seed
+   php artisan serve
+   ```
+3. Jalankan pengujian:
+   ```bash
+   php artisan test
+   ```
 
-### Premium Partners
+## Menjalankan dengan Docker Compose (PostgreSQL)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+docker compose up -d --build
+```
 
-## Contributing
+Aplikasi akan tersedia di `http://localhost:8080`, terhubung ke container PostgreSQL 16, dan otomatis menjalankan migrasi serta seeder 50 barang.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Variabel Environment Produksi (Azure App Service + Key Vault)
 
-## Code of Conduct
+Jangan commit secret ke Git. Simpan kredensial sensitif di **Azure Key Vault** (`kv-fadilamart`) dan referensikan melalui **App Settings** pada `app-fadilamart`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_KEY=<key-dari-key-vault>`
+- `APP_URL=https://app-fadilamart.azurewebsites.net`
+- `SESSION_SECURE_COOKIE=true`
+- `DB_CONNECTION=pgsql`
+- `DB_HOST=psql-fadilamart.postgres.database.azure.com`
+- `DB_PORT=5432`
+- `DB_DATABASE=fadilamart`
+- `DB_USERNAME=<user-dari-key-vault>`
+- `DB_PASSWORD=<password-dari-key-vault>`
+- `DB_SSLMODE=require`
+- `PHOTO_STORAGE_DRIVER=azure`
+- `AZURE_STORAGE_ACCOUNT=stfadilamart`
+- `AZURE_STORAGE_CONTAINER=product-photos`
+- `AZURE_STORAGE_KEY=<key-dari-key-vault>`
+- `RUN_MIGRATIONS=true`
+- `RUN_SEEDER=false` *(aktifkan `true` hanya pada deploy perdana, lalu ubah ke `false`)*
+# fadilamart
