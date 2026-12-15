@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::query()->updateOrCreate(
-            ['email' => 'admin@fadilamart.test'],
+            ['email' => 'admin@fadilamart.com'],
             [
                 'nama' => 'Fadila (Admin)',
                 'password' => Hash::make('Admin123!'),
@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
         );
 
         User::query()->updateOrCreate(
-            ['email' => 'staf@fadilamart.test'],
+            ['email' => 'staf@fadilamart.com'],
             [
                 'nama' => 'Budi (Staf Gudang)',
                 'password' => Hash::make('Staf123!'),

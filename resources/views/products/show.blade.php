@@ -29,20 +29,13 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        @if($product->foto_url)
         <div class="ag-stagger dm-card rounded-[24px] p-5 flex flex-col items-center justify-center">
-            @if($product->foto_url)
-                <img src="{{ $product->foto_url }}" alt="{{ $product->nama }}" class="w-full max-h-64 object-contain rounded-2xl bg-[#FAFAFB] p-2">
-            @else
-                <div class="w-full h-48 rounded-2xl bg-[#FAFAFB] border border-black/[0.05] flex flex-col items-center justify-center gap-2 text-xs font-medium text-[#71757D]">
-                    <svg class="w-7 h-7 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    Belum ada foto barang
-                </div>
-            @endif
+            <img src="{{ $product->foto_url }}" alt="{{ $product->nama }}" class="w-full max-h-64 object-contain rounded-2xl bg-[#FAFAFB] p-2">
         </div>
+        @endif
 
-        <div class="ag-stagger md:col-span-2 dm-card rounded-[24px] p-6 grid grid-cols-2 gap-5 text-sm">
+        <div class="ag-stagger {{ $product->foto_url ? 'md:col-span-2' : 'md:col-span-3' }} dm-card rounded-[24px] p-6 grid grid-cols-2 sm:grid-cols-3 gap-5 text-sm">
             <div>
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71757D]">Harga Satuan</p>
                 <p class="dm-heading text-2xl font-semibold text-[#111111] tabular-nums mt-1">Rp {{ number_format((float) $product->harga, 0, ',', '.') }}</p>

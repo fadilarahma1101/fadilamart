@@ -24,5 +24,9 @@ if [ "${RUN_SEEDER:-false}" = "true" ]; then
     php artisan db:seed --force
 fi
 
+if [ "$#" -gt 0 ]; then
+    exec "$@"
+fi
+
 php-fpm -D
 exec nginx -g 'daemon off;'

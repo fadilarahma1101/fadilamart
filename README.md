@@ -29,8 +29,8 @@ Seluruh resource dikelompokkan dalam satu Resource Group `rg-fadilamart-prod` de
 
 | Peran | Email | Password |
 | --- | --- | --- |
-| Admin | `admin@fadilamart.test` | `Admin123!` |
-| Staf | `staf@fadilamart.test` | `Staf123!` |
+| Admin | `admin@fadilamart.com` | `Admin123!` |
+| Staf | `staf@fadilamart.com` | `Staf123!` |
 
 ## Menjalankan Secara Lokal (Laragon / PHP)
 

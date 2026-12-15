@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    env_file:
+      - .env.supabase
+    environment:
+      DB_CONNECTION: pgsql
+      DB_PORT: 5432
+      DB_SSLMODE: require
+      RUN_MIGRATIONS: "${RUN_MIGRATIONS:-false}"
+      RUN_SEEDER: "${RUN_SEEDER:-false}"
+    volumes:
+      - app_storage_supabase:/var/www/html/storage/app/public
+
+volumes:
+  app_storage_supabase:

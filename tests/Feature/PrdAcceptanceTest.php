@@ -34,12 +34,12 @@ class PrdAcceptanceTest extends TestCase
 
         // 2. Login tidak valid ditolak; login Staf dan Admin berhasil
         $this->post('/login', [
-            'email' => 'admin@fadilamart.test',
+            'email' => 'admin@fadilamart.com',
             'password' => 'SalahTotal',
         ])->assertSessionHasErrors('email');
 
-        $staf = User::query()->where('email', 'staf@fadilamart.test')->firstOrFail();
-        $admin = User::query()->where('email', 'admin@fadilamart.test')->firstOrFail();
+        $staf = User::query()->where('email', 'staf@fadilamart.com')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@fadilamart.com')->firstOrFail();
 
         // 3. Staf dapat mencari dari 50 barang, mencatat masuk/keluar, namun ditolak hapus/user/laporan
         $this->actingAs($staf)

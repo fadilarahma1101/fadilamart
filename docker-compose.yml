@@ -9,20 +9,20 @@ services:
       APP_NAME: "FadilaMart Inventory"
       APP_ENV: local
       APP_DEBUG: "true"
-      APP_KEY: "base64:Aw7SZ69wOMvAX+NhUubvTgovGRmFzCvZvVUnNozyz+M="
+      APP_KEY: "${APP_KEY:?Set APP_KEY pada environment atau file .env}"
       APP_URL: "http://localhost:8080"
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_DATABASE: fadilamart
-      DB_USERNAME: fadilamart
-      DB_PASSWORD: fadilamart_secret
+      DB_DATABASE: "${DB_DATABASE:-fadilamart}"
+      DB_USERNAME: "${DB_USERNAME:-fadilamart}"
+      DB_PASSWORD: "${DB_PASSWORD:-fadilamart_local}"
       SESSION_DRIVER: database
       CACHE_STORE: database
       QUEUE_CONNECTION: database
       PHOTO_STORAGE_DRIVER: local
-      RUN_MIGRATIONS: "true"
-      RUN_SEEDER: "true"
+      RUN_MIGRATIONS: "${RUN_MIGRATIONS:-false}"
+      RUN_SEEDER: "${RUN_SEEDER:-false}"
     volumes:
       - app_storage:/var/www/html/storage/app/public
     depends_on:
@@ -32,15 +32,15 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: fadilamart
-      POSTGRES_USER: fadilamart
-      POSTGRES_PASSWORD: fadilamart_secret
+      POSTGRES_DB: "${DB_DATABASE:-fadilamart}"
+      POSTGRES_USER: "${DB_USERNAME:-fadilamart}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-fadilamart_local}"
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fadilamart -d fadilamart"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-fadilamart} -d ${DB_DATABASE:-fadilamart}"]
       interval: 5s
       timeout: 5s
       retries: 10

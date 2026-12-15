@@ -26,13 +26,13 @@ class InventorySeederTest extends TestCase
         }
 
         $this->assertDatabaseHas('users', [
-            'email' => 'admin@fadilamart.test',
+            'email' => 'admin@fadilamart.com',
             'role' => User::ROLE_ADMIN,
             'aktif' => true,
         ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'staf@fadilamart.test',
+            'email' => 'staf@fadilamart.com',
             'role' => User::ROLE_STAF,
             'aktif' => true,
         ]);

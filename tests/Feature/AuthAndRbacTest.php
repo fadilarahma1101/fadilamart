@@ -16,14 +16,14 @@ class AuthAndRbacTest extends TestCase
     public function test_active_user_can_login_with_valid_credentials(): void
     {
         $user = User::factory()->create([
-            'email' => 'kasir@fadilamart.test',
+            'email' => 'kasir@fadilamart.com',
             'password' => Hash::make('Rahasia123'),
             'role' => User::ROLE_STAF,
             'aktif' => true,
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'kasir@fadilamart.test',
+            'email' => 'kasir@fadilamart.com',
             'password' => 'Rahasia123',
         ]);
 
@@ -34,12 +34,12 @@ class AuthAndRbacTest extends TestCase
     public function test_inactive_user_cannot_login(): void
     {
         User::factory()->inactive()->create([
-            'email' => 'nonaktif@fadilamart.test',
+            'email' => 'nonaktif@fadilamart.com',
             'password' => Hash::make('Rahasia123'),
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'nonaktif@fadilamart.test',
+            'email' => 'nonaktif@fadilamart.com',
             'password' => 'Rahasia123',
         ]);
 
@@ -50,12 +50,12 @@ class AuthAndRbacTest extends TestCase
     public function test_invalid_password_is_rejected(): void
     {
         User::factory()->create([
-            'email' => 'user@fadilamart.test',
+            'email' => 'user@fadilamart.com',
             'password' => Hash::make('PasswordBenar'),
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'user@fadilamart.test',
+            'email' => 'user@fadilamart.com',
             'password' => 'PasswordSalah',
         ]);
 

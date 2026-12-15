@@ -85,7 +85,7 @@ erDiagram
 
 1. **Akses URL Publik & Login Valid/Invalid**:
    - Buka URL publik aplikasi (`https://app-fadilamart.azurewebsites.net`) dari laptop dan ponsel.
-   - Uji password salah (ditolak), lalu login sebagai **Staf** (`staf@fadilamart.test` / `Staf123!`).
+   - Uji password salah (ditolak), lalu login sebagai **Staf** (`staf@fadilamart.com` / `Staf123!`).
 2. **Pembatasan Hak Akses Staf (RBAC)**:
    - Tunjukkan menu Staf tidak menampilkan `Kategori`, `Laporan`, dan `Pengguna`.
    - Akses langsung `/users` atau `/reports/category-summary` -> tampil **403 Akses Ditolak**.
@@ -96,7 +96,7 @@ erDiagram
    - Buka **Dashboard** sebagai Admin di perangkat/jendela A, lalu catat barang keluar dari jendela B (Staf).
    - Tunjukkan dashboard jendela A otomatis memperbarui total stok, daftar transaksi terbaru, dan memunculkan **Peringatan Stok Menipis** tanpa refresh manual.
 5. **Admin: Upload Foto ke Azure Blob Storage & Laporan MapReduce**:
-   - Login sebagai **Admin** (`admin@fadilamart.test` / `Admin123!`), unggah foto salah satu barang, lalu buka detail barang untuk menunjukkan URL gambar dari Azure Blob Storage.
+   - Login sebagai **Admin** (`admin@fadilamart.com` / `Admin123!`), unggah foto salah satu barang, lalu buka detail barang untuk menunjukkan URL gambar dari Azure Blob Storage.
    - Buka menu **Laporan** untuk mendemokan agregasi barang masuk/keluar per kategori (**MapReduce**) dan unduh ekspor **CSV**.
 6. **Persistensi Data & Azure Portal**:
    - Restart `app-fadilamart` dari Azure Portal, buka kembali aplikasi untuk membuktikan 50 barang, foto, dan transaksi tetap utuh.
